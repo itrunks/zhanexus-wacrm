@@ -1,0 +1,1 @@
+86b978a763b15b0c46bbcd557344fc9d0ae8948ab8c07ce0d4980d9c05f433df  vitest.json (full local report in /private/tmp/wacrm-evidence)

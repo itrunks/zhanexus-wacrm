@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "97f74e0313d2ba6ec81d12f33058e614c6b11377",
+  "node": "24.22.1",
+  "test_files": 160,
+  "tests": 1728,
+  "passed": 1728,
+  "failed": 0,
+  "pending": 0,
+  "typecheck_exit": 0,
+  "lint_exit": 0,
+  "lint_warnings": 40,
+  "build_exit": 0,
+  "live_provider_acceptance": false,
+  "database_integration_executed": false
+}
