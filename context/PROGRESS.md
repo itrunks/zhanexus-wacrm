@@ -15,4 +15,4 @@ Next actions:
 3. Implement Growth/Pro entitlements, external CRM event contracts, sensitive-tool approvals and business-specific automations.
 4. Complete Zhanexus branding and client onboarding, then operations/release acceptance.
 
-The separate wacrm-eval Colima VM and cached database image are retained for later local work; stop it after this gate to release RAM. No live provider credentials configured. Earlier Meta dashboard testing belongs to the separate original project and does not prove this fork is connected. No deployment, real messages, paid model calls, customer data import or existing CRM edits in this evaluation.
+The separate wacrm-eval Colima VM and cached database image are retained for later local work; it was stopped after this gate to release RAM. No live provider credentials configured. Earlier Meta dashboard testing belongs to the separate original project and does not prove this fork is connected. No deployment, real messages, paid model calls, customer data import or existing CRM edits in this evaluation.
