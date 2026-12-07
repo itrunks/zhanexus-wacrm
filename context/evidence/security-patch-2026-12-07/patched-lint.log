@@ -1,0 +1,102 @@
+
+> wacrm@0.8.0 lint
+> eslint
+
+
+<checkout>/src/app/(dashboard)/automations/[id]/edit/page.tsx
+  51:6  warning  React Hook useEffect has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/app/(dashboard)/automations/[id]/logs/page.tsx
+  66:6  warning  React Hook useEffect has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/app/(dashboard)/automations/page.tsx
+  87:6  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/app/(dashboard)/broadcasts/page.tsx
+   92:6  warning  React Hook useEffect has a missing dependency: 'fetchBroadcasts'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  133:6  warning  React Hook useEffect has a missing dependency: 'fetchBroadcasts'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/app/(dashboard)/flows/[id]/page.tsx
+  66:6  warning  React Hook useEffect has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/app/(dashboard)/flows/[id]/runs/page.tsx
+  145:6  warning  React Hook useEffect has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/app/(dashboard)/flows/page.tsx
+  130:6  warning  React Hook useEffect has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/app/(dashboard)/inbox/page.tsx
+  17:10  warning  'toast' is defined but never used  @typescript-eslint/no-unused-vars
+
+<checkout>/src/app/(dashboard)/pipelines/page.tsx
+  183:7  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+
+<checkout>/src/app/api/whatsapp/webhook/route.ts
+  4:23  warning  'downloadMedia' is defined but never used  @typescript-eslint/no-unused-vars
+
+<checkout>/src/app/join/[token]/page.tsx
+  188:7  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+
+<checkout>/src/components/broadcasts/step1-choose-template.tsx
+  52:6  warning  React Hook useEffect has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/components/contacts/contact-detail-view.tsx
+   9:29  warning  'ContactTag' is defined but never used          @typescript-eslint/no-unused-vars
+   9:67  warning  'ContactCustomValue' is defined but never used  @typescript-eslint/no-unused-vars
+  27:10  warning  'Badge' is defined but never used               @typescript-eslint/no-unused-vars
+  28:10  warning  'ScrollArea' is defined but never used          @typescript-eslint/no-unused-vars
+  39:3   warning  'X' is defined but never used                   @typescript-eslint/no-unused-vars
+
+<checkout>/src/components/contacts/contact-form.tsx
+  27:10  warning  'Badge' is defined but never used                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  84:6   warning  React Hook useEffect has missing dependencies: 'contactTags' and 'fetchTags'. Either include them or remove the dependency array. If 'setSelectedTagIds' needs the current value of 'contactTags', you can also switch to useReducer instead of useState and read 'contactTags' in the reducer  react-hooks/exhaustive-deps
+
+<checkout>/src/components/flows/flow-builder.tsx
+  405:9  warning  'meta' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+<checkout>/src/components/flows/flow-canvas.tsx
+  139:9   warning  'meta' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  627:9   warning  'meta' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  760:23  warning  'meta' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+<checkout>/src/components/inbox/contact-sidebar.tsx
+    7:10  warning  'cn' is defined but never used                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+   14:3   warning  'User' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+  100:5   warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  183:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+<checkout>/src/components/inbox/conversation-list.tsx
+  470:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+<checkout>/src/components/inbox/message-thread.tsx
+   41:10  warning  'ScrollArea' is defined but never used                                                                       @typescript-eslint/no-unused-vars
+  888:5   warning  React Hook useCallback has a missing dependency: 'tQuote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/components/settings/ai-config.tsx
+  119:6  warning  React Hook useCallback has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/components/settings/ai-knowledge.tsx
+  59:6  warning  React Hook useCallback has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/components/settings/api-keys-settings.tsx
+  97:6  warning  React Hook useCallback has a missing dependency: 't'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/components/settings/sessions-card.tsx
+  43:7  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+
+<checkout>/src/components/settings/settings-overview.tsx
+  141:6  warning  React Hook useEffect has a missing dependency: 'user'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/components/settings/whatsapp-config.tsx
+  244:6  warning  React Hook useEffect has a missing dependency: 'user'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+<checkout>/src/hooks/use-auth.tsx
+  389:5  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+  466:9  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+
+<checkout>/src/middleware.ts
+  16:48  warning  'options' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 40 problems (0 errors, 40 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+

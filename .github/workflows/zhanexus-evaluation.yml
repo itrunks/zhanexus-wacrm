@@ -1,0 +1,29 @@
+name: Zhanexus isolated database evaluation
+on:
+  push:
+    branches: [evaluation/zhanexus-v1]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/zhanexus-evaluation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: zhanexus-db-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.113.0
+      - name: Start disposable database
+        run: supabase db start
+      - name: Verify migrated schema
+        run: supabase db query --local --file supabase/ci/verify-schema.sql
+      - name: Exercise real two-account RLS and membership denial
+        env:
+          PGPASSWORD: postgres
+        run: psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/ci/zhanexus-isolation.sql

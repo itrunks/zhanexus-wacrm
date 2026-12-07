@@ -38,3 +38,17 @@ Use this fork as the candidate foundation and retain its stack for the evaluatio
 Docker CLI is present but its daemon is unavailable; no Docker Desktop/OrbStack app was found in /Applications. The checked-in Supabase config is minimal for the upstream migration CI, not a complete local Auth/Storage stack. No Supabase project/credentials were configured. Database migrations, real Auth/Storage/RLS behavior and authenticated browser journeys were NOT executed. A dummy-env production build is not a usable connected CRM.
 
 Next gate: disposable local Supabase/Postgres/Auth/Storage environment, apply every migration, create two synthetic accounts and prove isolation across REST/RPC/storage/realtime, then run inbox/automation browser journeys with mocked providers. Use no hosted customer database. If infrastructure provisioning is unavailable, record that dependency instead of replacing it with mocks and claiming integration success.
+
+## Security patch validation
+
+Baseline npm audit returned 22 affected dependency entries (2 critical, 5 high, 15 moderate); production-only baseline returned 16. These are advisory matches, not proof every issue is exploitable in this app.
+
+Updated Next.js and eslint-config-next from 16.3.8 to 16.5.1 and applied compatible lockfile fixes. Subsequent full dependency audit returned zero known findings. Re-ran all 1,728 tests successfully; web typecheck/build pass. React Hooks lint checker is deliberately pinned to baseline 7.0.1: upgrading it to 7.1.1 surfaced 26 pre-existing React-effect findings and would expand this security patch into UI refactoring. No rule was disabled. The pin and the 40 existing warnings remain follow-up debt.
+
+Dependency pruning exposed accidental root TypeScript inclusion of the independent MCP package. The web tsconfig now excludes mcp-server; that package was separately installed from its own lockfile and its own typecheck and build both passed. Generated MCP dist output is excluded from source lint. This is package-boundary correction, not removal of MCP validation.
+
+Added transactional synthetic two-account RLS read/update/delete and cross-account membership-RPC denial probe in supabase/ci/zhanexus-isolation.sql. Its remote workflow is an evaluation of disposable infrastructure, not a production deployment. Its actual outcome must be recorded after the run. Storage, realtime, HTTP Auth and authenticated browser acceptance remain separate gates even if this SQL probe passes.
+
+Local Colima default profile was already Broken. A separate wacrm-eval VM download was attempted with activate=false, no SSH config changes and no host mounts; no existing profile was changed. Supabase CLI 2.113.0 is available via npm exec.
+
+The optional MCP package had 8 baseline advisory entries. Compatible fixes left one Zod high finding; Zod was explicitly upgraded from the 3.x range to 4.6.7 and its own typecheck/build repeated successfully. The MCP dependency audit now also reports zero known findings. MCP tool protocol behavior is not yet covered by a live or end-to-end test.
