@@ -1,6 +1,11 @@
 -- Run only against the disposable evaluation database after every migration.
 -- psql -v ON_ERROR_STOP=1 -f ... ; all fixture mutations roll back.
 BEGIN;
+-- db start is database-only: it does not configure hosted API table grants.
+-- Provision just this probe's API permissions transactionally; RLS remains on.
+-- This probe therefore validates RLS, not full application permission setup.
+GRANT SELECT ON public.profiles, public.accounts TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.contacts TO authenticated;
 INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
  ('11111111-1111-4111-8111-111111111111', 'tenant-a@evaluation.invalid', '{"full_name":"Synthetic A"}'),
  ('22222222-2222-4222-8222-222222222222', 'tenant-b@evaluation.invalid', '{"full_name":"Synthetic B"}');
