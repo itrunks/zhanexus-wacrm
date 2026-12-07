@@ -35,7 +35,7 @@ Use this fork as the candidate foundation and retain its stack for the evaluatio
 
 ## Database and UI limits
 
-Docker CLI is present but its daemon is unavailable; no Docker Desktop/OrbStack app was found in /Applications. The checked-in Supabase config is minimal for the upstream migration CI, not a complete local Auth/Storage stack. No Supabase project/credentials were configured. Database migrations, real Auth/Storage/RLS behavior and authenticated browser journeys were NOT executed. A dummy-env production build is not a usable connected CRM.
+At the initial baseline, Docker CLI was present but its daemon was unavailable; no Docker Desktop/OrbStack app was found in /Applications. The checked-in Supabase config is minimal for the upstream migration CI, not a complete local Auth/Storage stack. No Supabase project/credentials were configured. At that baseline, database migrations, real Auth/Storage/RLS behavior and authenticated browser journeys had NOT been executed; see the completed database gate below for the later result. A dummy-env production build is not a usable connected CRM.
 
 Next gate: disposable local Supabase/Postgres/Auth/Storage environment, apply every migration, create two synthetic accounts and prove isolation across REST/RPC/storage/realtime, then run inbox/automation browser journeys with mocked providers. Use no hosted customer database. If infrastructure provisioning is unavailable, record that dependency instead of replacing it with mocks and claiming integration success.
 
@@ -54,3 +54,9 @@ Local Colima default profile was already Broken. A separate wacrm-eval VM downlo
 The optional MCP package had 8 baseline advisory entries. Compatible fixes left one Zod high finding; Zod was explicitly upgraded from the 3.x range to 4.6.7 and its own typecheck/build repeated successfully. The MCP dependency audit now also reports zero known findings. MCP tool protocol behavior is not yet covered by a live or end-to-end test.
 
 First database CI run 47864565337 applied migrations and passed schema verification, then stopped before RLS checks because the database-only CLI environment lacks hosted API table grants. The probe now explicitly grants only contacts DML and profiles/accounts SELECT to authenticated inside its rollback transaction. That provisions the RLS test environment; it does not validate a full API installation or patch production grants. Full local Auth/API setup must explicitly verify its expected privilege provisioning.
+
+## Completed database gate
+
+At source 70227c813a3b484fafa6cf46bc4e7beab9b728f6, the separate local Colima VM successfully booted. Supabase db start applied every checked-in migration through 060. Schema assertions passed; the transactional two-account RLS probe passed locally with own-account positive reads, cross-account read/insert/update/delete denial, denied cross-account membership RPC and unchanged reverse-tenant data. All fixtures/grants rolled back.
+
+Independent GitHub Actions run 47865126119 also passed all migration/schema/RLS steps: https://github.com/itrunks/zhanexus-wacrm/actions/runs/47865126119 . Evidence is in evidence/database-2026-12-07/. This remains a database-only gate with explicitly provisioned test-role table permissions. Actual application HTTP Auth, default API grants, Storage, realtime, browser flows, durable messaging and Growth/Pro business semantics remain open.

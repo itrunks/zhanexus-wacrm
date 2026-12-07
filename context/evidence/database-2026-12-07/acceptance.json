@@ -1,0 +1,11 @@
+{
+  "source_commit": "70227c813a3b484fafa6cf46bc4e7beab9b728f6",
+  "local_schema": "passed",
+  "local_transactional_rls": "passed",
+  "ci_run": 47865126119,
+  "ci_conclusion": "success",
+  "ci_url": "https://github.com/itrunks/zhanexus-wacrm/actions/runs/47865126119",
+  "database_only_api_grants_provisioned_by_probe": true,
+  "fixtures_rolled_back": true,
+  "auth_http_storage_realtime_browser_acceptance": "pending"
+}
